@@ -15,9 +15,8 @@ coverage
 *.local
 
 # Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+.vscode
+.idea/*
 *.suo
 *.ntvs*
 *.njsproj
@@ -37,3 +36,12 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Oxc cache
+.oxlintcache
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
