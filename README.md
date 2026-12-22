@@ -1,54 +1,54 @@
-# meeting-room-booking
+# Meeting Room Booking — Система бронирования переговорной комнаты
 
-This template should help get you started developing with Vue 3 in Vite.
+Веб-приложение для просмотра расписания и бронирования переговорной комнаты с учетом временных слотов.
 
-## Recommended IDE Setup
+## Технологический стек
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Фреймворк:** Vue 3.5 (`<script setup lang="ts">`)
+- **Сборка и дев-сервер:** Vite 8 + TypeScript 6
+- **Работа с датой и временем:** Luxon 3
+- **Тестирование:** Vitest 5 + Vue Test Utils + JSDOM
+- **Качество кода:** Oxlint + ESLint (с проверкой типов) + Oxfmt
 
-## Recommended Browser Setup
+## Требования к окружению
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **Node.js:** `^22.18.0` или `>=24.12.0` (указано в `engines`)
+- **Менеджер пакетов:** npm (или pnpm / yarn)
 
-## Type Support for `.vue` Imports in TS
+## Быстрый старт
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+1. Установите зависимости:
+   ```bash
+   npm install
+   ```
 
-## Customize configuration
+2. Запустите сервер для разработки:
+   ```bash
+   npm run dev
+   ```
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Доступные скрипты
 
-## Project Setup
+| Команда | Описание |
+| :--- | :--- |
+| `npm run dev` | Запуск локального сервера разработки Vite |
+| `npm run build` | Параллельная проверка типов (`vue-tsc`) и продакшен-сборка |
+| `npm run preview` | Локальный предпросмотр собранного приложения из папки `dist/` |
+| `npm run type-check` | Проверка типов TypeScript во всём проекте |
+| `npm run lint` | Запуск `oxlint` и `eslint` с автоматическим исправлением |
+| `npm run format` | Форматирование исходного кода в `src/` через `oxfmt` |
+| `npm run test:unit` | Запуск юнит-тестов через Vitest |
 
-```sh
-npm install
+## Структура проекта
+
+```text
+src/
+├── assets/          # Статические ресурсы и глобальные стили
+├── App.vue          # Корневой компонент
+└── main.ts          # Точка входа приложения
 ```
 
-### Compile and Hot-Reload for Development
+## Соглашения по коду
 
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+- Для импортов из `src/` используется алиас `~/` (например, `~/features/booking`).
+- Форматирование и линтинг настроены через `.oxfmtrc.json`, `.oxlintrc.json` и `eslint.config.ts` (одинарные кавычки, обязательные точки с запятой и фигурные скобки в блоках).

@@ -9,7 +9,7 @@
 
   "compilerOptions": {
     // Vitest runs in Node.js and exposes a global jsdom instance in the jsdom environment.
-    "types": ["node", "vitest/jsdom"],
+    "types": ["node", "vitest/jsdom", "vitest/globals"],
 
     // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.
     // Specified here to keep it out of the root directory.
