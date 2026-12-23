@@ -1,24 +1,15 @@
 import { http } from 'msw';
-import { LocalBookingStorage } from '../local-storage/local-booking-storage';
 import { handleBookingRequest } from './booking-api';
+import { LocalBookingStorage } from './local-booking-storage';
 
-export function createBookingHandlers(origin: string, storage: Storage) {
+export function createBookingHandlers(apiBaseUrl: string, storage: Storage) {
   const bookings = new LocalBookingStorage(storage);
-  const endpoint = new URL('/api/bookings', origin).href;
-
-  function handle(request: Request, id?: string) {
-    return handleBookingRequest(bookings, {
-      method: request.method,
-      id,
-      date: new URL(request.url).searchParams.get('date'),
-      readBody: () => request.text(),
-    });
-  }
+  const endpoint = apiBaseUrl + '/bookings';
 
   return [
-    http.all(endpoint, ({ request }) => handle(request)),
+    http.all(endpoint, ({ request }) => handleBookingRequest(bookings, request)),
     http.all<{ id: string }>(endpoint + '/:id', ({ request, params }) =>
-      handle(request, params.id),
+      handleBookingRequest(bookings, request, params.id),
     ),
   ];
 }

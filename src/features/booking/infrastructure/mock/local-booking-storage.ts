@@ -1,6 +1,6 @@
 import { BookingConflictError, BookingNotFoundError } from '../../domain/booking.errors';
 import type { BookingPayloadDTO, BookingResponseDTO } from '../api/booking.dto';
-import type { IBookingStorage } from '../mock/booking-storage';
+import type { IBookingStorage } from './booking-storage';
 
 export class LocalBookingStorage implements IBookingStorage {
   constructor(
@@ -9,10 +9,12 @@ export class LocalBookingStorage implements IBookingStorage {
   ) {}
 
   findByDate(date: string): BookingResponseDTO[] {
-    return this.readAll()
-      .filter((booking) => booking.date === date)
-      // oxlint-disable-next-line unicorn/no-array-sort -- filter создаёт новый массив, целевой ES2022 не включает toSorted.
-      .sort((a, b) => a.start.localeCompare(b.start));
+    return (
+      this.readAll()
+        .filter((booking) => booking.date === date)
+        // oxlint-disable-next-line unicorn/no-array-sort -- filter создаёт новый массив, целевой ES2022 не включает toSorted.
+        .sort((a, b) => a.start.localeCompare(b.start))
+    );
   }
 
   get(id: string): BookingResponseDTO {

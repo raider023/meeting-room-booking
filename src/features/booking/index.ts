@@ -17,7 +17,6 @@ export type { TimelineBookedItem, TimelineFreeItem, TimelineItem } from './domai
 
 export { ApiBookingRepository } from './infrastructure/api/api-booking.repository';
 export { BookingApiMapper } from './infrastructure/api/booking.mapper';
-export { LocalStorageBookingRepository } from './infrastructure/local-storage/local-storage-booking.repository';
 
 export { provideBookingContext, useBookingContext, useBookingState } from './ui/booking.context';
 export type { BookingContext } from './ui/booking.context';

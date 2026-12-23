@@ -1,23 +1,13 @@
 // TSConfig for modules that run in Node.js environment via either transpilation or type-stripping.
 {
   "extends": "@tsconfig/node26/tsconfig.json",
-  "include": [
-    "server/**/*.ts",
-    "vite.config.*",
-    "vitest.config.*",
-    "cypress.config.*",
-    "playwright.config.*",
-    "eslint.config.*"
-  ],
+  "include": ["vite.config.*", "vitest.config.*", "eslint.config.*"],
   "compilerOptions": {
     // Most tools use transpilation instead of Node.js's native type-stripping.
     // Bundler mode provides a smoother developer experience.
     "module": "preserve",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "paths": {
-      "~/*": ["./src/*"]
-    },
 
     // Include Node.js types and avoid accidentally including other `@types/*` packages.
     "types": ["node"],

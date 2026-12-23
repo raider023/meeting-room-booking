@@ -5,7 +5,6 @@ import {
   GetBookingsByDateUseCase,
   UpdateBookingUseCase,
 } from './application/booking.use-cases';
-import { ScheduleTimelineBuilder } from './domain/booking.timeline.ts';
 import type { BookingConstraints } from './domain/booking.models';
 import type { IBookingRepository } from './domain/booking.ports';
 import {
@@ -21,7 +20,6 @@ export interface BookingModule {
   readonly updateBooking: UpdateBookingUseCase;
   readonly deleteBooking: DeleteBookingUseCase;
   readonly getBookingsByDate: GetBookingsByDateUseCase;
-  readonly timelineBuilder: ScheduleTimelineBuilder;
 }
 
 export function createBookingModule(deps: {
@@ -41,6 +39,5 @@ export function createBookingModule(deps: {
     updateBooking: new UpdateBookingUseCase(deps.repository, validator),
     deleteBooking: new DeleteBookingUseCase(deps.repository),
     getBookingsByDate: new GetBookingsByDateUseCase(deps.repository),
-    timelineBuilder: new ScheduleTimelineBuilder(deps.constraints, deps.dateTime),
   };
 }

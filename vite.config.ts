@@ -3,14 +3,12 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import vueDevTools from 'vite-plugin-vue-devtools';
-import { bookingPlugin } from './server/booking-plugin.ts';
 
 export default defineConfig({
-  plugins: [vue(), vueDevTools(), bookingPlugin],
+  plugins: [vue(), vueDevTools()],
   server: {
-    watch: { ignored: ['**/.data/**'] },
     fs: {
-      // Vite заменяет список целиком, поэтому сохраняем стандартные исключения.
+      // Закрываем доступ к локальным данным, сохраняя стандартные исключения Vite.
       deny: [
         '.env',
         '.env.*',

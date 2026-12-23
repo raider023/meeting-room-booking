@@ -1,14 +1,14 @@
-import { bookingConstraints, bookingTimeZone } from '../../booking.config.ts';
+import { LuxonDateTimeService } from '~/shared/lib/datetime';
+import { DomainError } from '~/shared/lib/errors';
+import { bookingConstraints, bookingTimeZone } from '../../booking.config';
 import {
   BookingConflictError,
   BookingNotFoundError,
   InvalidSlotError,
-} from '../../domain/booking.errors.ts';
-import { WorkingHoursRule, DurationRule, NotInPastRule } from '../../domain/booking.rules.ts';
-import type { BookingPayloadDTO } from '../api/booking.dto.ts';
-import { LuxonDateTimeService } from '../../../../shared/lib/datetime/luxon-datetime.service.ts';
-import { DomainError } from '../../../../shared/lib/errors/index.ts';
-import type { IBookingStorage } from './booking-storage.ts';
+} from '../../domain/booking.errors';
+import { WorkingHoursRule, DurationRule, NotInPastRule } from '../../domain/booking.rules';
+import type { BookingPayloadDTO } from '../api/booking.dto';
+import type { IBookingStorage } from './booking-storage';
 
 const dt = new LuxonDateTimeService(bookingTimeZone);
 const rules = [
@@ -66,27 +66,23 @@ function parseBody(text: string): Record<string, unknown> {
   return body as Record<string, unknown>;
 }
 
-interface BookingRequest {
-  method: string;
-  id?: string;
-  date: string | null;
-  readBody: () => Promise<string>;
-}
-
 export async function handleBookingRequest(
   storage: IBookingStorage,
-  { method, id, date, readBody }: BookingRequest,
+  request: Request,
+  id?: string,
 ): Promise<Response> {
+  const { method } = request;
   try {
     if (method === 'GET') {
+      const date = new URL(request.url).searchParams.get('date');
       return Response.json(id ? storage.get(id) : storage.findByDate(parseDate(date)));
     }
     if (!id && method === 'POST') {
-      const payload = parsePayload(parseBody(await readBody()));
+      const payload = parsePayload(parseBody(await request.text()));
       return Response.json(storage.save(payload), { status: 201 });
     }
     if (id && method === 'PATCH') {
-      const changes = parseBody(await readBody());
+      const changes = parseBody(await request.text());
       const payload = parsePayload({ ...storage.get(id), ...changes });
       return Response.json(storage.save(payload, id));
     }
