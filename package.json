@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "luxon": "^3.7.2",
+    "msw": "^2.15.0",
     "pinia": "^4.1.0",
     "vue": "^3.5.47",
     "vue-router": "^5.6.1"
@@ -53,5 +54,10 @@
   },
   "allowScripts": {
     "fsevents@2.3.3": true
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

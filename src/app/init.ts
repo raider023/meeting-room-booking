@@ -1,23 +1,19 @@
 import {
+  ApiBookingRepository,
   BookingApiMapper,
-  type BookingConstraints,
+  bookingConstraints,
+  bookingTimeZone,
   BookingStore,
   createBookingModule,
-  LocalStorageBookingRepository,
 } from '~/features/booking';
+import { FetchApiClient } from '~/shared/lib/apiClient';
 import { LuxonDateTimeService } from '~/shared/lib/datetime';
 
-export const dateTime = new LuxonDateTimeService('Europe/Moscow');
+export { bookingConstraints };
+
+export const dateTime = new LuxonDateTimeService(bookingTimeZone);
 const mapper = new BookingApiMapper(dateTime);
-
-const repository = new LocalStorageBookingRepository('room_bookings_v1', mapper, dateTime);
-
-export const bookingConstraints: BookingConstraints = {
-  workDayStart: { hours: 9, minutes: 30 },
-  workDayEnd: { hours: 18, minutes: 30 },
-  minDurationMinutes: 30,
-  maxDurationMinutes: 120,
-};
+const repository = new ApiBookingRepository(new FetchApiClient('/api'), mapper, dateTime);
 
 const bookingModule = createBookingModule({
   repository,

@@ -241,14 +241,7 @@ export class BookingStore {
         ...draft,
       });
 
-      const targetDate = editingItem.values.date;
-      this.setState((prev) => ({
-        ...prev,
-        selectedDate: targetDate,
-        editingItem: null,
-      }));
-
-      await this.loadBookingsForDate(targetDate);
+      await this.selectDate(editingItem.values.date);
     } catch (error) {
       const { message, isConflict } = this.normalizeError(error, 'Ошибка при обновлении брони');
 
@@ -265,7 +258,7 @@ export class BookingStore {
       }));
 
       if (isConflict) {
-        await this.loadBookingsForDate(editingItem.values.date);
+        await this.refreshCurrentDate();
       }
     }
   }

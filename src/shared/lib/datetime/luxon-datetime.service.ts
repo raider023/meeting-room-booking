@@ -1,6 +1,11 @@
 import { DateTime } from 'luxon';
-import type { DateTimePoint, IDateTimeService, TimeOfDay, WeekDayInfo } from './datetime.contracts';
-import { InvalidDateTimeFormatError } from './datetime.errors';
+import type {
+  DateTimePoint,
+  IDateTimeService,
+  TimeOfDay,
+  WeekDayInfo,
+} from './datetime.contracts.ts';
+import { InvalidDateTimeFormatError } from './datetime.errors.ts';
 
 export class LuxonDateTimeService implements IDateTimeService {
   constructor(private readonly zone: string = 'local') {}

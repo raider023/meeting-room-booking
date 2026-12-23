@@ -2,6 +2,7 @@
 {
   "extends": "@tsconfig/node26/tsconfig.json",
   "include": [
+    "server/**/*.ts",
     "vite.config.*",
     "vitest.config.*",
     "cypress.config.*",
@@ -14,6 +15,9 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
+    "paths": {
+      "~/*": ["./src/*"]
+    },
 
     // Include Node.js types and avoid accidentally including other `@types/*` packages.
     "types": ["node"],

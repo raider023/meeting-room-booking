@@ -1,4 +1,5 @@
 export { createBookingModule } from './booking.module';
+export { bookingConstraints, bookingTimeZone } from './booking.config';
 export type { BookingModule } from './booking.module';
 
 export {

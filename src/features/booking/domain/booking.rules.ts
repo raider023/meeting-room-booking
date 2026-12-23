@@ -1,5 +1,5 @@
 import type { IClock, IDateTimeOperations } from '~/shared/lib/datetime';
-import { BookingConflictError, InvalidSlotError, PastTimeBookingError } from './booking.errors';
+import { BookingConflictError, InvalidSlotError, PastTimeBookingError } from './booking.errors.ts';
 import type { BookingConstraints, TimeSlot } from './booking.models';
 import type { IBookingReader, IBookingRule, ValidationContext } from './booking.ports';
 

@@ -8,7 +8,7 @@ import type { BookingPayloadDTO, BookingResponseDTO } from './booking.dto';
 import type { BookingApiMapper } from './booking.mapper';
 
 export class ApiBookingRepository implements IBookingRepository {
-  private readonly endpoint = '/api/bookings';
+  private readonly endpoint = '/bookings';
 
   constructor(
     private readonly apiClient: IApiClient,

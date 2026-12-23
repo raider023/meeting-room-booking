@@ -21,7 +21,7 @@ export class BookingApiMapper {
       date: this.dt.toDateString(draft.slot.start),
       start: this.dt.toTimeString(draft.slot.start),
       end: this.dt.toTimeString(draft.slot.end),
-      title: draft.title,
+      title: draft.title ?? '',
     };
   }
 }
