@@ -22,6 +22,10 @@ export default defineConfigWithVueTs(
   {
     ...pluginVitest.configs.recommended,
     files: ['src/**/__tests__/*', 'src/**/*.{spec,test}.{ts,tsx}'],
+    rules: {
+      ...pluginVitest.configs.recommended.rules,
+      '@typescript-eslint/unbound-method': 'off',
+    },
   },
 
   // Дополнительные правила для Vue 3, которых пока нет в oxlint
@@ -29,7 +33,7 @@ export default defineConfigWithVueTs(
     name: 'app/vue-rules',
     files: ['**/*.vue'],
     rules: {
-      'vue/block-order': ['error', { order: ['script', 'template', 'style'] }],
+      'vue/block-order': ['error', { order: ['template', 'script', 'style'] }],
       'vue/define-macros-order': ['error', { order: ['defineProps', 'defineEmits'] }],
       'vue/component-name-in-template-casing': ['error', 'PascalCase'],
       'vue/no-unused-refs': 'warn',
